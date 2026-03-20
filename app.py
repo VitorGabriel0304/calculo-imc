@@ -11,7 +11,37 @@ def index():
 
 @app.route('/resultados')
 def resultados():
-    calculos = []
+    calculos = [
+    {    
+        'nome': 'Ana Paula Souza',
+        'peso': 58,
+        'altura': 1.65,
+        'imc': round(58.0 / (1.65 ** 2), 2),
+        'classificacao': 'peso normal'  
+    },   
+    {                              
+        'nome': 'Carlos Eduardo Lima',
+        'peso': 95.0,
+        'altura': 1.78,
+        'imc': round(98.0 / (1.78 ** 2), 2),
+        'classificacao': 'sobrepeso'  
+    },
+    {                              
+        'nome': 'Lui',
+        'peso': 95.0,
+        'altura': 1.78,
+        'imc': round(98.0 / (1.78 ** 2), 2),
+        'classificacao': 'Obesidade Grau I'  
+    },
+    {                              
+        'nome': 'Crustacio',
+        'peso': 95.0,
+        'altura': 1.78,
+        'imc': round(98.0 / (1.78 ** 2), 2),
+        'classificacao': 'Obesidade Grau II'  
+    } 
+
+    ]
     return render_template('resultados.html', calculos=calculos, total=len(calculos))
 
 
