@@ -1,7 +1,7 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 
 app = Flask(__name__)
-app.secret_key = 'imc_secret_key_2026'
+app.secret_key = 'qualquer coisa'
 
 
 @app.route('/')
@@ -11,37 +11,8 @@ def index():
 
 @app.route('/resultados')
 def resultados():
-    calculos = [
-    {    
-        'nome': 'Ana Paula Souza',
-        'peso': 58,
-        'altura': 1.65,
-        'imc': round(58.0 / (1.65 ** 2), 2),
-        'classificacao': 'peso normal'  
-    },   
-    {                              
-        'nome': 'Carlos Eduardo Lima',
-        'peso': 95.0,
-        'altura': 1.78,
-        'imc': round(98.0 / (1.78 ** 2), 2),
-        'classificacao': 'sobrepeso'  
-    },
-    {                              
-        'nome': 'Lui',
-        'peso': 95.0,
-        'altura': 1.78,
-        'imc': round(98.0 / (1.78 ** 2), 2),
-        'classificacao': 'Obesidade Grau I'  
-    },
-    {                              
-        'nome': 'Crustacio',
-        'peso': 95.0,
-        'altura': 1.78,
-        'imc': round(98.0 / (1.78 ** 2), 2),
-        'classificacao': 'Obesidade Grau II'  
-    } 
-
-    ]
+    calculos = session.get('calculos',[])
+    
     return render_template('resultados.html', calculos=calculos, total=len(calculos))
 
 
@@ -79,9 +50,31 @@ def calcular():
 
         flash(f'IMC: {imc} - classificação: {classificacao}' , 'success' )
 
+        # gravar na session
+        novo_calculo = {
+            'nome' : nome,
+            'peso' : peso,
+            'altura' : altura,
+            'imc' : imc,
+            'classificacao' : classificacao
+        }
+        
+        # verificar se existe calculos na session, se nao , cria ele vazio
+        if 'calculos' not in session:
+            session['calculos'] = []
+            
+            #Adciona o calculo na session
+            session['calculos'].append(novo_calculo)
+
+            session.modified = True #Avisa que a session mudou
+
+
         return redirect(url_for('resultados'))
 
     return render_template('formulario.html')
+
+    
+
 
 
 if __name__ == '__main__':
