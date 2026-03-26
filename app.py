@@ -52,7 +52,7 @@ def calcular():
     if request.method =='POST':
         nome = request.form.get('nome', 'nao achei bosta nenhuma')
         peso = request.form.get('peso','0')
-        altura = request.form.get('altura ','0')
+        altura = request.form.get('altura','0')
         
         imc = round(float(peso) / (float(altura) ** 2), 2)
         
